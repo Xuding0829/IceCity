@@ -22,7 +22,7 @@
 | UI | ViewBinding、Fragment + RadioGroup 底部导航、RecyclerView、Material |
 | 网络 | Retrofit 2 + Gson + 协程（天气模块） |
 | 本地存储 | SQLite（`MyDatabaseHelper`，`People` 表：id / name / money / pages） |
-| 数据模拟 | `Drinks`、`Flavor`、`Ordered_drinks`、`People_Data` 等静态数据类 |
+| 数据模型 | `Drinks`、`Flavor`、`Order`、`Ordered_drinks`、`People_Data` 等 |
 | 构建 | Gradle 8.7、Android Gradle Plugin 8.6.0、Kotlin 2.1.0 |
 
 ## 📁 项目结构
@@ -57,21 +57,4 @@ IceCity/
 2. 等待 Gradle 同步完成（Gradle 8.7 + AGP 8.6.0，`compileSdk 35`，`minSdk 24`，JDK 17）。
 3. 连接 Android 7.0 及以上设备或模拟器，点击运行。
 
-**运行前配置**：天气模块的和风天气（QWeather）Token 写在 `app/src/main/java/sunnyweather/SunnyWeatherApplication.kt` 的 `TOKEN` 常量里，请替换为你自己的 Token（[和风天气控制台](https://console.qweather.com/) 免费注册即可），否则天气接口不可用。
-
-## ⚠️ 已知问题
-
-1. **密钥硬编码**：和风天气 Token 直接写在源码中并提交进仓库，建议轮换并改为 `local.properties` / BuildConfig 字段读取。
-2. **数据大多未真正持久化**：SQLite 只建了一张 `People` 表用于用户信息，饮品、订单、购物车均保存在内存静态变量里，App 重启后数据会丢失。
-3. **包名与命名不统一**：`com.example.drink_order_system` 为示例包名，类名存在 Java / Kotlin 混写、下划线命名（`Right_adapter`、`Ordered_drinks`）与中英混杂。
-4. **天气模块为移植代码**：`sunnyweather` 包来自示例项目，与点单业务通过 `RootActivity` 耦合，部分布局和资源存在冗余。
-5. **依赖偏旧**：同时引入了 `android.arch.lifecycle` 等旧支持库、`enableJetifier=true`，升级到新版 AndroidX 时需整理依赖。
-6. **未接入后端**：所有商品、价格、库存和支付均为本地演示数据，没有真实下单与支付流程。
-
-## 🧭 可以继续做的
-
-- [ ] 用 Room 完整持久化用户、订单、购物车数据
-- [ ] 接入简单后端（商品、下单、登录接口），替换静态数据
-- [ ] 统一代码风格（全 Kotlin 重构、规范包名与命名）
-- [ ] 移除硬编码 Token，补充 README 截图与界面说明
-- [ ] 新增收货地址、优惠券与订单状态流转
+**运行前配置**：天气模块的和风天气（QWeather）Token 写在 `app/src/main/java/sunnyweather/SunnyWeatherApplication.kt` 的 `TOKEN` 常量里，替换为自己的 Token 即可（在[和风天气控制台](https://console.qweather.com/)注册获取）。
